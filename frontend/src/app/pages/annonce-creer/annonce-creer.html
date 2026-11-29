@@ -1,0 +1,86 @@
+<h1>Publier une annonce</h1>
+
+@if (!annonceId()) {
+  <form [formGroup]="form" (ngSubmit)="creer()">
+    <label>Titre
+      <input formControlName="titre" maxlength="100" />
+    </label>
+    @if (form.controls.titre.touched && form.controls.titre.invalid) {
+      <small>Le titre doit faire entre 3 et 100 caractères.</small>
+    }
+
+    <label>Description
+      <textarea formControlName="description" rows="5" maxlength="2000"></textarea>
+    </label>
+    <span class="compteur">{{ form.controls.description.value.length }} / 2000</span>
+    @if (form.controls.description.touched && form.controls.description.invalid) {
+      <small>La description doit faire entre 10 et 2000 caractères.</small>
+    }
+
+    <label>Catégorie
+      <select formControlName="categorie">
+        <option value="">-- choisir --</option>
+        @for (c of categories(); track c._id ?? c.id) {
+          <option [value]="c._id ?? c.id">{{ c.nom }}</option>
+        }
+      </select>
+    </label>
+    @if (form.controls.categorie.touched && form.controls.categorie.invalid) {
+      <small>Choisissez une catégorie.</small>
+    }
+
+    <label>Date (événement, perte...)
+      <input type="date" formControlName="date" />
+    </label>
+    @if (form.controls.date.touched && form.controls.date.invalid) {
+      <small>La date est obligatoire.</small>
+    }
+
+    @if (erreur()) {
+      <p class="erreur">{{ erreur() }}</p>
+    }
+
+    <button type="submit" [disabled]="envoi()">{{ envoi() ? 'Envoi...' : 'Publier' }}</button>
+  </form>
+} @else {
+  <p class="ok">Annonce envoyée : elle est en attente de validation par un agent.</p>
+
+  <h2>Ajouter des photos ou vidéos (facultatif)</h2>
+  <p class="info">JPG, PNG ou MP4, 20 Mo maximum par fichier, 5 fichiers maximum.</p>
+
+  <input type="file" multiple accept="image/jpeg,image/png,video/mp4" (change)="choisirFichiers($event)" />
+  @if (erreurMedia()) {
+    <p class="erreur">{{ erreurMedia() }}</p>
+  }
+
+  <div class="grille">
+    @for (a of apercus(); track a.url) {
+      @if (a.video) {
+        <video [src]="a.url" controls></video>
+      } @else {
+        <img [src]="a.url" [alt]="a.nom" />
+      }
+    }
+  </div>
+  @if (apercus().length) {
+    <button (click)="envoyerMedias()" [disabled]="envoi()">Envoyer les fichiers</button>
+  }
+
+  @if (medias().length) {
+    <h2>Médias de l'annonce</h2>
+    <div class="grille">
+      @for (m of medias(); track m._id) {
+        <div class="media">
+          @if (m.type === 'VIDEO') {
+            <video [src]="api + m.url" controls></video>
+          } @else {
+            <img [src]="api + m.url" alt="média de l'annonce" />
+          }
+          <button class="retirer" (click)="retirer(m._id)">Retirer</button>
+        </div>
+      }
+    </div>
+  }
+
+  <p><a routerLink="/espace">Retour à mon espace</a></p>
+}
