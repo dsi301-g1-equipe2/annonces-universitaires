@@ -2,6 +2,11 @@ const mongoose = require('mongoose');
 
 const STATUTS = ['EN_ATTENTE', 'PUBLIEE', 'REFUSEE', 'MASQUEE', 'RETROUVE', 'TERMINE'];
 
+const mediaSchema = new mongoose.Schema({
+  type: { type: String, enum: ['PHOTO', 'VIDEO'], required: true },
+  url: { type: String, required: true },
+})
+
 const annonceSchema = new mongoose.Schema(
   {
     titre: { type: String, required: [true, 'Titre requis'], trim: true, minlength: 3, maxlength: 100 },
@@ -17,6 +22,8 @@ const annonceSchema = new mongoose.Schema(
     auteur: { type: mongoose.Schema.Types.ObjectId, ref: 'Etudiant', required: [true, 'Auteur requis'], index: true },
     categorie: { type: mongoose.Schema.Types.ObjectId, ref: 'Categorie', required: [true, 'Catégorie requise'] },
     traitePar: { type: mongoose.Schema.Types.ObjectId, ref: 'Agent' }, // même logique que Etudiant, à retirer si inutile
+    medias: [mediaSchema],
+
   },
   { timestamps: true }
 );
