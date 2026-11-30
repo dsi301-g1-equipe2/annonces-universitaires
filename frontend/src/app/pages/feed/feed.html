@@ -1,6 +1,14 @@
 <main class="feed">
   <h1>Annonces</h1>
-
+   <label class="filtre">
+  Catégorie
+  <select #sel (change)="choisir(sel.value)">
+    <option value="">Toutes les catégories</option>
+    @for (c of categories(); track c._id) {
+      <option [value]="c._id" [selected]="c._id === categorie()">{{ c.nom }}</option>
+    }
+  </select>
+</label>
   @if (erreur()) {
     <p class="erreur" role="alert">{{ erreur() }}</p>
   }
@@ -12,8 +20,12 @@
       <p>{{ a.description }}</p>
     </article>
   } @empty {
+  @if (categorie()) {
+    <p>Aucune annonce ne correspond à cette catégorie.</p>
+  } @else {
     <p>Aucune annonce pour le moment.</p>
   }
+}
 
   <nav>
     <button type="button" (click)="charger(page() - 1)" [disabled]="page() <= 1">Précédent</button>

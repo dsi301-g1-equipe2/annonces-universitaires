@@ -4,14 +4,24 @@ import { inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { PageAnnonces } from '../models/page-annonces';
 import { Annonce } from '../models/annonce';
+import { Categorie } from '../models/categorie';
+import { map } from 'rxjs';
 @Service()
 export class AnnonceService {
   private http = inject(HttpClient);
   private auth = inject(AuthService);
   private base = `${this.auth.apiUrl}/api/announcements`;
-  feed(page = 1, limit = 10) {
-    return this.http.get<PageAnnonces>(this.base, { params: { page, limit } });
-  }
+  feed(page = 1, limit = 10, categorie = '') {
+  const params: Record<string, string | number> = { page, limit };
+  if (categorie) params['categorie'] = categorie;
+  return this.http.get<PageAnnonces>(this.base, { params });
+}
+
+categories() {
+  return this.http
+    .get<Categorie[] | { items: Categorie[] }>(`${this.auth.apiUrl}/api/categories`)
+    .pipe(map((r) => (Array.isArray(r) ? r : r.items)));
+}
   mine() {
     return this.http.get<{ items: Annonce[] }>(`${this.base}/mine`);
   }
