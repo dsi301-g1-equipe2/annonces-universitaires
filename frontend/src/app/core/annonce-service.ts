@@ -36,4 +36,7 @@ categories() {
   ajouterCommentaire(id: string, contenu: string) {
     return this.http.post(`${this.base}/${id}/comments`, { contenu });
   }
+  supprimerCommentaire(id:string,commentId:string){
+    return this.http.delete(`${this.base}/${id}/comments/${commentId}`)
+  }
 }

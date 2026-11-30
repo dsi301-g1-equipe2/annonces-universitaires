@@ -4,6 +4,8 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AnnonceService } from '../../core/annonce-service';
 import { Annonce } from '../../models/annonce';
+import { Commentaire } from '../../models/commentaire';
+import { AuthService } from '../../core/auth.service';
 
 @Component({
   imports: [DatePipe, RouterLink, ReactiveFormsModule],
@@ -15,12 +17,15 @@ export class AnnonceDetail implements OnInit {
   private service = inject(AnnonceService);
   private route = inject(ActivatedRoute);
   private fb = inject(FormBuilder);
+  private auth = inject(AuthService);
 
   readonly annonce = signal<Annonce | null>(null);
   readonly erreur = signal<string | null>(null);
   commentaires = signal<any[]>([]);
   message = signal('');
   envoi = signal(false);
+
+  suppressionEnCours=signal<string | null>(null)
 
   annonceId = '';
 
@@ -72,6 +77,41 @@ export class AnnonceDetail implements OnInit {
       error: () => {
         this.message.set('Erreur lors de l’ajout du commentaire.');
         this.envoi.set(false);
+      },
+    });
+  }
+
+    estMonCommentaire(commentaire: Commentaire): boolean {
+    const etudiant = this.auth.etudiant();
+    return !!etudiant &&
+      commentaire.auteur?._id === etudiant.id;
+  }
+
+  supprimerCommentaire(commentaire: Commentaire) {
+    const confirmation = window.confirm(
+      'Voulez-vous vraiment supprimer ce commentaire ?'
+    );
+    if (!confirmation) {
+      return;
+    }
+    this.suppressionEnCours.set(commentaire._id);
+    this.message.set('');
+    this.service.supprimerCommentaire(
+      this.annonceId,
+      commentaire._id
+    ).subscribe({
+      next: () => {
+        this.commentaires.update(liste =>
+          liste.filter(c => c._id !== commentaire._id)
+        );
+        this.message.set('Votre commentaire a été supprimé.');
+        this.suppressionEnCours.set(null);
+      },
+      error: (err) => {
+        this.message.set(
+          err.error?.erreur || 'Erreur lors de la suppression du commentaire.'
+        );
+        this.suppressionEnCours.set(null);
       },
     });
   }

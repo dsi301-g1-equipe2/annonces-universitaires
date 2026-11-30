@@ -36,7 +36,26 @@ async function creer(annonceId,contenu,auteurId){
     })
 }
 
+async function supprimer(annonceId,commentaireId,auteurId){
+    if(!mongoose.isValidObjectId(annonceId) || !mongoose.isValidObjectId(commentaireId)){
+        throw erreur('Identifiant invalide',400)
+    } 
+    const commentaire=await commentaireRepository.trouverParId(commentaireId)
+    if(!commentaire || String(commentaire.annonce) !== String(annonceId)){
+        throw erreur ('Commentaire introuvable',404)
+    }
+
+    if(String(commentaire.auteur) !== String(auteurId)){
+        throw erreur('Vous ne pouvez supprimer que vos propres commentaires',403)
+    }
+    if(commentaire.masque){
+        throw erreur('Ce commentaire est déjà supprimé',404)
+    }
+    return commentaireRepository.masquer(commentaire)
+}
+
 module.exports={
     lister,
-    creer
+    creer,
+    supprimer
 }
