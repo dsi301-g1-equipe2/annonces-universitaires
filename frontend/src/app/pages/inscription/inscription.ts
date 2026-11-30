@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-
+import { RouterLink } from '@angular/router'
 const API_URL =
   location.hostname === 'localhost'
     ? 'http://localhost:3000'
@@ -12,7 +12,7 @@ const TAILLE_MAX_MO = 2;
 
 @Component({
   selector: 'app-inscription',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './inscription.html',
   styleUrl: './inscription.css',
 })

@@ -1,0 +1,24 @@
+<main class="detail">
+  <a routerLink="/feed">← Retour au feed</a>
+
+  @if (annonce(); as a) {
+    <h1>{{ a.titre }}</h1>
+    <p>
+      {{ a.categorie?.nom }} · {{ a.createdAt | date: 'dd/MM/yyyy' }} ·
+      par {{ a.auteur?.prenom }} {{ a.auteur?.nom }} · {{ a.statut === 'PUBLIEE' ? 'Publiée' : a.statut }}
+    </p>
+    <p>{{ a.description }}</p>
+
+    @for (m of a.medias; track m.url) {
+      @if (m.type === 'PHOTO') {
+        <img [src]="m.url" alt="" />
+      } @else {
+        <video [src]="m.url" controls></video>
+      }
+    }
+  } @else if (erreur()) {
+    <p class="erreur" role="alert">{{ erreur() }}</p>
+  } @else {
+    <p>Chargement…</p>
+  }
+</main>

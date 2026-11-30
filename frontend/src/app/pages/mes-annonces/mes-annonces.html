@@ -1,0 +1,20 @@
+<main class="mes-annonces">
+  <h1>Mes annonces</h1>
+
+  @if (erreur()) {
+    <p class="erreur" role="alert">{{ erreur() }}</p>
+  }
+
+  @for (a of items(); track a._id) {
+    <article>
+      <h2><a [routerLink]="['/annonces', a._id]">{{ a.titre }}</a></h2>
+      <span class="badge" [class]="a.statut">{{ libelle(a.statut) }}</span>
+      <p>{{ a.categorie?.nom }} · {{ a.createdAt | date: 'dd/MM/yyyy' }}</p>
+      @if (a.statut === 'REFUSEE' && a.motifRefus) {
+        <p class="motif">Motif : {{ a.motifRefus }}</p>
+      }
+    </article>
+  } @empty {
+    <p>Vous n'avez aucune annonce.</p>
+  }
+</main>
