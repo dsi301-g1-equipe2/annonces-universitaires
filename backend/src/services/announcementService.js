@@ -91,6 +91,12 @@ function pagination(query) {
 async function feed(query) {
   const { page, limit, skip } = pagination(query);
   const filtre = { statut: 'PUBLIEE' };
+   if (query.categorie !== undefined && query.categorie !== '') {
+    if (typeof query.categorie !== 'string' || !mongoose.isValidObjectId(query.categorie)) {
+      throw erreur('Catégorie invalide', 400);
+    }
+    filtre.categorie = query.categorie;
+  }
   const [items, total] = await Promise.all([
     announcementRepository.lister(filtre, skip, limit),
     announcementRepository.compter(filtre),
