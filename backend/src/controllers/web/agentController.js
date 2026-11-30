@@ -31,4 +31,25 @@ res.status(err.status || 500).send(err.message)
   }
 }
 
-module.exports = { accueil, listerAnnonces,afficherAnnonce };
+const validerAnnonce=async(req,res)=>{
+  try{
+    await moderationService.valider(req.params.id,req.agent.id)
+    res.redirect('/agent/annonces/en-attente')
+
+  }
+  catch(err){
+    res.status(err.status || 500).send(err.message)
+  }
+}
+
+const refuserAnnonce=async(req,res)=>{
+  try{
+    await moderationService.refuser(req.params.id, req.body.motif, req.agent.id)
+    res.redirect('/agent/annonces/en-attente')
+  }
+  catch(err){
+    res.status(err.status || 500).send(err.message)
+  }
+}
+
+module.exports = { accueil, listerAnnonces,afficherAnnonce, validerAnnonce,refuserAnnonce };

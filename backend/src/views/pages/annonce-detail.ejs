@@ -22,4 +22,15 @@
 <% } else { %>
   <p>Aucun média.</p>
 <% } %>
+<% if (annonce.statut === 'EN_ATTENTE') { %>
+  <h3>Traiter cette annonce</h3>
+  <form method="POST" action="/agent/annonces/<%= annonce._id %>/valider" >
+    <button type="submit">Valider l'annonce</button>
+  </form>
+  <form method="POST" action="/agent/annonces/<%= annonce._id %>/refuser">
+    <label for="motif">Motif du refus :</label>
+    <textarea id="motif" name="motif" maxlength="500" required></textarea>
+    <button type="submit">Refuser l'annonce</button>
+  </form>
+<% } %>
 <a href="/agent/annonces/en-attente">Retour aux annonces</a>

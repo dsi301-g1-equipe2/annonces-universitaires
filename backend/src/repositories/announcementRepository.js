@@ -37,8 +37,21 @@ const trouverAnnoncesEnAttenteParId = (id) =>
     .populate('auteur', 'nom prenom emailInstitutionnel')
     .populate('categorie', 'nom');
 
+const traiterEnAttente=(id,donnees)=>{
+  return Annonce.findOneAndUpdate(
+    {_id:id,
+      statut:'EN_ATTENTE'
+    },
+    {$set:donnees},
+    {new:true,
+      runValidators:true
+    }
+  )
+}
+
 module.exports = {
   creer, trouverParId, sauvegarder, categorieExiste,
   lister, compter, listerParAuteur, trouverPublieeParId,
   trouverAnnoncesEnAttente, trouverAnnoncesEnAttenteParId,
+  traiterEnAttente
 }

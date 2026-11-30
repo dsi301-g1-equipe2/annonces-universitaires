@@ -16,9 +16,13 @@ const annonceSchema = new mongoose.Schema(
     motifRefus: {
       type: String,
       trim: true,
-      required: [function () { return this.statut === 'REFUSEE'; }, 'Motif de refus requis'],
+      required: [
+        function () { 
+          return this.statut === 'REFUSEE'; }, 
+          'Motif de refus requis'],
     },
     datePublication: Date,
+    dateTraitement:Date,
     auteur: { type: mongoose.Schema.Types.ObjectId, ref: 'Etudiant', required: [true, 'Auteur requis'], index: true },
     categorie: { type: mongoose.Schema.Types.ObjectId, ref: 'Categorie', required: [true, 'Catégorie requise'] },
     traitePar: { type: mongoose.Schema.Types.ObjectId, ref: 'Agent' }, // même logique que Etudiant, à retirer si inutile
@@ -39,6 +43,7 @@ annonceSchema.statics.rechercherParMotCle = function (mot) {
 annonceSchema.methods.valider = function (agentId) {
   this.statut = 'PUBLIEE';
   this.datePublication = new Date();
+  this.dateTraitement=new Date()
   this.motifRefus = undefined;
   this.traitePar = agentId;
   return this.save();
@@ -47,6 +52,7 @@ annonceSchema.methods.valider = function (agentId) {
 annonceSchema.methods.refuser = function (motif, agentId) {
   this.statut = 'REFUSEE';
   this.motifRefus = motif;
+  this.dateTraitement=new Date()
   this.traitePar = agentId;
   return this.save();
 };
