@@ -11,12 +11,13 @@ export class AnnonceService {
   private http = inject(HttpClient);
   private auth = inject(AuthService);
   private base = `${this.auth.apiUrl}/api/announcements`;
-  feed(page = 1, limit = 10, categorie = '') {
+  feed(page = 1, limit = 10, categorie = '', q = '') {
   const params: Record<string, string | number> = { page, limit };
   if (categorie) params['categorie'] = categorie;
+  // US24 : mot-cle de recherche
+  if (q) params['q'] = q;
   return this.http.get<PageAnnonces>(this.base, { params });
 }
-
 categories() {
   return this.http
     .get<Categorie[] | { items: Categorie[] }>(`${this.auth.apiUrl}/api/categories`)

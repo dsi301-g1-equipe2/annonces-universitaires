@@ -9,6 +9,11 @@
     }
   </select>
 </label>
+  <div class="recherche">
+    <input #mot type="search" placeholder="Rechercher un mot-clé" aria-label="Rechercher une annonce par mot-clé"
+      (keyup.enter)="chercher(mot.value)" (search)="chercher(mot.value)">
+    <button type="button" (click)="chercher(mot.value)">Rechercher</button>
+  </div>
   @if (erreur()) {
     <p class="erreur" role="alert">{{ erreur() }}</p>
   }
@@ -20,7 +25,9 @@
       <p>{{ a.description }}</p>
     </article>
   } @empty {
-  @if (categorie()) {
+  @if (recherche()) {
+    <p>Aucune annonce ne correspond à « {{ recherche() }} ».</p>
+  } @else if (categorie()) {
     <p>Aucune annonce ne correspond à cette catégorie.</p>
   } @else {
     <p>Aucune annonce pour le moment.</p>
