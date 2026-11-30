@@ -7,7 +7,7 @@
 
   @for (a of items(); track a._id) {
     <article>
-      <h2>{{ a.titre }}</h2>
+      <h2><a [routerLink]="['/annonces', a._id]">{{ a.titre }}</a></h2>
       <span class="badge" [class]="a.statut">{{ libelle(a.statut) }}</span>
       <p>{{ a.categorie?.nom }} · {{ a.createdAt | date: 'dd/MM/yyyy' }}</p>
       @if (a.statut === 'REFUSEE' && a.motifRefus) {
