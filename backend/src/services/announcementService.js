@@ -97,5 +97,5 @@ async function feed(query) {
   ]);
   return { items, page, totalPages: Math.ceil(total / limit), total };
 }
-
-module.exports = { verifierAnnonce, trouverMonAnnonce, creer, ajouterMedias, retirerMedia, feed }
+const mesAnnonces = async (auteurId) => ({ items: await announcementRepository.listerParAuteur(auteurId) });
+module.exports = { verifierAnnonce, trouverMonAnnonce, creer, ajouterMedias, retirerMedia, feed, mesAnnonces }

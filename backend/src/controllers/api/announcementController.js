@@ -16,5 +16,5 @@ const retirerMedia = async (req, res) => {
   res.json(medias)
 }
 const feed = async (req, res) => res.json(await announcementService.feed(req.query));
-
-module.exports = { creer, ajouterMedias, retirerMedia, feed }
+const mine = async (req, res) => res.json(await announcementService.mesAnnonces(req.user._id));
+module.exports = { creer, ajouterMedias, retirerMedia, feed, mine }

@@ -8,4 +8,5 @@ router.post('/', authApi, exiger('titre', 'description', 'categorie', 'date'), c
 router.post('/:id/medias', authApi, uploadMedias, c.ajouterMedias)
 router.delete('/:id/medias/:mediaId', authApi, c.retirerMedia)
 router.get('/', authApi, c.feed);
+router.get('/mine', authApi, c.mine);
 module.exports = router

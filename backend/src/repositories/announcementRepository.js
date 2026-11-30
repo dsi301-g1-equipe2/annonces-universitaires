@@ -15,4 +15,8 @@ const lister = (filtre, skip, limit) =>
     .populate('auteur', 'nom prenom');
 
 const compter = (filtre) => Annonce.countDocuments(filtre);
-module.exports = { creer, trouverParId, sauvegarder, categorieExiste, lister, compter }
+const listerParAuteur = (auteurId) =>
+  Annonce.find({ auteur: auteurId })
+    .sort({ createdAt: -1 })
+    .populate('categorie', 'nom');
+module.exports = { creer, trouverParId, sauvegarder, categorieExiste, lister, compter, listerParAuteur }
