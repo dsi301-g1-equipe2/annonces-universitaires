@@ -3,6 +3,7 @@ import { AuthService } from './auth.service';
 import { inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { PageAnnonces } from '../models/page-annonces';
+import { Annonce } from '../models/annonce';
 @Service()
 export class AnnonceService {
     private http = inject(HttpClient);
@@ -10,5 +11,8 @@ export class AnnonceService {
   private base = `${this.auth.apiUrl}/api/announcements`;
   feed(page = 1, limit = 10) {
     return this.http.get<PageAnnonces>(this.base, { params: { page, limit } });
+  }
+  mine() {
+  return this.http.get<{ items: Annonce[] }>(`${this.base}/mine`);
   }
 }
