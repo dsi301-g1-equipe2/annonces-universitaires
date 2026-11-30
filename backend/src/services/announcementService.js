@@ -82,4 +82,4 @@ async function retirerMedia(id, mediaId, auteurId) {
   return annonce.medias
 }
 
-module.exports = { verifierAnnonce, trouverMonAnnonce, creer, ajouterMedias, retirerMedia }
+module.exports = { verifierAnnonce, trouverMonAnnonce, creer, ajouterMedias, retirerMedia, UPLOAD_DIR }
