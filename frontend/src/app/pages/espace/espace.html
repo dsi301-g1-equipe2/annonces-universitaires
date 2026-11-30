@@ -7,6 +7,6 @@
   } @else {
     <p>Chargement…</p>
   }
-
+<a routerLink="/notifications">  Notifications @if (notifs.nonLues() > 0) { ({{ notifs.nonLues() }}) }</a>
   <button type="button" (click)="auth.logout()">Se déconnecter</button>
 </main>

@@ -1,0 +1,19 @@
+<main class="notifications">
+  <h1>Notifications @if (nonLues() > 0) { <span class="compteur">{{ nonLues() }}</span> }</h1>
+
+  @if (erreur()) {
+    <p class="erreur" role="alert">{{ erreur() }}</p>
+  }
+
+  @for (n of items(); track n._id) {
+    <article [class.non-lue]="!n.lue">
+      <p>{{ n.message }}</p>
+      <small>{{ n.dateEnvoi | date: 'dd/MM/yyyy HH:mm' }}</small>
+      @if (!n.lue) {
+        <button type="button" (click)="marquerLue(n)">Marquer comme lue</button>
+      }
+    </article>
+  } @empty {
+    <p>Aucune notification.</p>
+  }
+</main>
