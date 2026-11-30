@@ -14,6 +14,7 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'src/views'));
 app.use(express.static(path.join(__dirname, 'public')));
 
+
 app.set('trust proxy', 1); // Azure passe par un proxy HTTPS : nécessaire pour le cookie secure
 
 app.use(logger);
