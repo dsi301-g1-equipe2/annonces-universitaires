@@ -14,7 +14,6 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'src/views'));
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/uploads/medias', express.static(process.env.UPLOAD_DIR || path.join(__dirname, 'uploads/medias')))
 
 app.set('trust proxy', 1); // Azure passe par un proxy HTTPS : nécessaire pour le cookie secure
 
@@ -27,7 +26,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(logger);
 
-
+const { UPLOAD_DIR } = require('./src/services/announcementService')
+app.use('/uploads/medias', express.static(UPLOAD_DIR))
 app.use('/api', require('./src/routes/api'));
 app.use('/', require('./src/routes/web'));
 

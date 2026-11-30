@@ -2,6 +2,7 @@
 
 @if (succes()) {
   <p>Inscription envoyée. Un agent doit valider votre compte avant que vous puissiez vous connecter.</p>
+    <p><a routerLink="/login">Aller à la connexion</a></p>
 } @else {
   <form [formGroup]="form" (ngSubmit)="envoyer()">
     <label>Nom
@@ -46,4 +47,5 @@
       {{ envoi() ? 'Envoi...' : "S'inscrire" }}
     </button>
   </form>
-}
+  
+}<p class="lien">Déjà inscrit ? <a routerLink="/login">Se connecter</a></p>
