@@ -6,4 +6,18 @@ const trouverParId = (id) => Annonce.findById(id)
 const sauvegarder = (annonce) => annonce.save()
 const categorieExiste = (id) => Categorie.exists({ _id: id })
 
-module.exports = { creer, trouverParId, sauvegarder, categorieExiste }
+const trouverAnnoncesEnAttente=()=>{
+    return Annonce.find({statut: 'EN_ATTENTE'})
+    .populate('auteur', 'nom prenom emailInstitutionnel')
+    .populate('categorie','nom')
+    .sort({createdAt:1})}
+const trouverAnnoncesEnAttenteParId=(id)=>{
+    return Annonce.findOne({
+        _id:id,
+        statut:'EN_ATTENTE'
+    })
+    .populate('auteur','nom prenom emailInstitutionnel')
+    .populate('categorie','nom')
+}
+
+module.exports = { creer, trouverParId, sauvegarder, categorieExiste, trouverAnnoncesEnAttente, trouverAnnoncesEnAttenteParId }

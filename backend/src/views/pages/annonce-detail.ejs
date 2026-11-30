@@ -1,0 +1,25 @@
+<h1>Détail de l'annonce</h1>
+<h2><%= annonce.titre %></h2>
+<p><%= annonce.description %></p>
+<p>
+  Auteur :
+  <%= annonce.auteur.prenom %>
+  <%= annonce.auteur.nom %>
+</p>
+<p>Email : <%= annonce.auteur.emailInstitutionnel %></p>
+<p>Catégorie : <%= annonce.categorie.nom %></p>
+<p>Date : <%= new Date(annonce.date).toLocaleDateString('fr-FR') %></p>
+<p>Statut : <%= annonce.statut %></p>
+<h3>Médias</h3>
+<% if (annonce.medias && annonce.medias.length > 0) { %>
+  <% annonce.medias.forEach(media => { %>
+    <% if (media.type === 'PHOTO') { %>
+      <img src="<%= media.url %>" alt="Photo de l'annonce" width="250">
+    <% } else { %>
+      <video src="<%= media.url %>" controls width="300"></video>
+    <% } %>
+  <% }) %>
+<% } else { %>
+  <p>Aucun média.</p>
+<% } %>
+<a href="/agent/annonces/en-attente">Retour aux annonces</a>

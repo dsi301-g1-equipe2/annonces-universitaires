@@ -1,0 +1,17 @@
+<h1>Annonces en attente de validation</h1>
+<a href="/agent">Retour à l'accueil</a>
+<% if (annonces.length === 0) { %>
+  <p>Aucune annonce en attente.</p>
+<% } else { %>
+  <% annonces.forEach(annonce => { %>
+    <article>
+      <h2><%= annonce.titre %></h2>
+      <p>Auteur :<%= annonce.auteur.prenom %><%= annonce.auteur.nom %></p>
+      <p>Catégorie :<%= annonce.categorie.nom %></p>
+      <p>Date :<%= new Date(annonce.createdAt).toLocaleString('fr-FR') %></p>
+      <p>Statut : <%= annonce.statut %></p>
+      <a href="/agent/annonces/<%= annonce._id %>">Consulter l'annonce</a>
+    </article>
+    <hr>
+  <% }) %>
+<% } %>
