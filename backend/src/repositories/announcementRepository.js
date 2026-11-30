@@ -11,6 +11,7 @@ const trouverAnnoncesEnAttente=()=>{
     .populate('auteur', 'nom prenom emailInstitutionnel')
     .populate('categorie','nom')
     .sort({createdAt:1})}
+
 const trouverAnnoncesEnAttenteParId=(id)=>{
     return Annonce.findOne({
         _id:id,
@@ -20,4 +21,21 @@ const trouverAnnoncesEnAttenteParId=(id)=>{
     .populate('categorie','nom')
 }
 
-module.exports = { creer, trouverParId, sauvegarder, categorieExiste, trouverAnnoncesEnAttente, trouverAnnoncesEnAttenteParId }
+const trouverAnnoncePublieeParId=(id)=>{
+    return Annonce.findOne({
+        _id:id,
+        statut:'PUBLIEE'
+    })
+    .populate('auteur', 'nom prenom')
+    .populate('categorie', 'nom')
+}
+
+module.exports = { 
+    creer, 
+    trouverParId,
+    sauvegarder, 
+    categorieExiste, 
+    trouverAnnoncesEnAttente,
+    trouverAnnoncesEnAttenteParId, 
+    trouverAnnoncePublieeParId 
+}

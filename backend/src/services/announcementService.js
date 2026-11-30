@@ -82,4 +82,15 @@ async function retirerMedia(id, mediaId, auteurId) {
   return annonce.medias
 }
 
-module.exports = { verifierAnnonce, trouverMonAnnonce, creer, ajouterMedias, retirerMedia }
+async function trouverAnnoncePubliee(id){
+  if(!mongoose.isValidObjectId(id)){
+    throw erreur('Identifiant invalide',400)
+  }
+  const annonce = await announcementRepository.trouverAnnoncePublieeParId(id)
+  if(!annonce){
+    throw erreur ('Annonce introuvable ou non publiée',404)
+  }
+  return annonce
+}
+
+module.exports = { verifierAnnonce, trouverMonAnnonce, creer, ajouterMedias, retirerMedia,trouverAnnoncePubliee }
