@@ -4,11 +4,14 @@ import { Espace } from './pages/espace/espace';
 import { Login } from './pages/login/login';
 import { Inscription } from './pages/inscription/inscription';
 import { AnnonceCreer } from './pages/annonce-creer/annonce-creer'
+import { Feed } from './pages/feed/feed';
 export const routes: Routes = [
   { path: 'login', component: Login, canActivate: [guestGuard] },
   { path: 'inscription', component: Inscription },
   { path: 'espace', component: Espace, canActivate: [authGuard] },
+   { path: 'feed', component: Feed, canActivate: [authGuard] },
   { path: 'annonces/nouvelle', component: AnnonceCreer, canActivate: [authGuard] },
   { path: '', pathMatch: 'full', redirectTo: 'espace' },
   { path: '**', redirectTo: 'espace' },
+ 
 ];
