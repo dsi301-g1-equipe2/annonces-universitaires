@@ -19,4 +19,19 @@ const feed = async (req, res) => res.json(await announcementService.feed(req.que
 const mine = async (req, res) => res.json(await announcementService.mesAnnonces(req.user._id));
 const detail = async (req, res) => res.json(await announcementService.detail(req.params.id));
 
-module.exports = { creer, ajouterMedias, retirerMedia, feed, mine, detail }
+const uneDeMesAnnonces = async (req, res) => {
+  const annonce = await announcementService.trouverMonAnnonce(req.params.id, req.user.id)
+  res.json(annonce)
+}
+
+const modifier = async (req, res) => {
+  const annonce = await announcementService.modifier(req.params.id, req.body, req.user.id)
+  res.json(annonce)
+}
+
+const changerStatut = async (req, res) => {
+  const annonce = await announcementService.changerStatut(req.params.id, req.body?.statut, req.user.id)
+  res.json(annonce)
+}
+
+module.exports = { creer, ajouterMedias, retirerMedia, feed, mine, detail,uneDeMesAnnonces, modifier, changerStatut }

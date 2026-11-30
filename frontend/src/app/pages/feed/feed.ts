@@ -17,6 +17,7 @@ export class Feed implements OnInit {
   readonly items = signal<Annonce[]>([]);
   readonly categories = signal<Categorie[]>([]);
   readonly categorie = signal('');
+  readonly recherche = signal('');
   readonly page = signal(1);
   readonly totalPages = signal(1);
   readonly erreur = signal<string | null>(null);
@@ -30,10 +31,14 @@ export class Feed implements OnInit {
     this.charger(1);
   }
 
+  chercher(mot: string) {
+    this.recherche.set(mot.trim());
+    this.charger(1);
+  }
+
   charger(p: number) {
     this.erreur.set(null);
-    this.service.feed(p, 10, this.categorie()).subscribe({
-      next: (r) => {
+    this.service.feed(p, 10, this.categorie(), this.recherche()).subscribe({      next: (r) => {
         this.items.set(r.items);
         this.page.set(r.page);
         this.totalPages.set(r.totalPages);
