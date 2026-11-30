@@ -1,0 +1,23 @@
+<main class="feed">
+  <h1>Annonces</h1>
+
+  @if (erreur()) {
+    <p class="erreur" role="alert">{{ erreur() }}</p>
+  }
+
+  @for (a of items(); track a._id) {
+    <article>
+      <h2>{{ a.titre }}</h2>
+      <p>{{ a.categorie?.nom }} · {{ a.createdAt | date: 'dd/MM/yyyy' }}</p>
+      <p>{{ a.description }}</p>
+    </article>
+  } @empty {
+    <p>Aucune annonce pour le moment.</p>
+  }
+
+  <nav>
+    <button type="button" (click)="charger(page() - 1)" [disabled]="page() <= 1">Précédent</button>
+    <span>Page {{ page() }} / {{ totalPages() }}</span>
+    <button type="button" (click)="charger(page() + 1)" [disabled]="page() >= totalPages()">Suivant</button>
+  </nav>
+</main>
