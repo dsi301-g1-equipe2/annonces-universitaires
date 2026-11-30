@@ -24,7 +24,7 @@ export class AuthService {
     return !!this.getToken();
   }
 
-  login(email: string, motDePasse: string) {
+    login(email: string, motDePasse: string) {
     return this.http
       .post<{ token: string; etudiant: Etudiant }>(`${this.apiUrl}/api/auth/login`, { email, motDePasse })
       .pipe(
