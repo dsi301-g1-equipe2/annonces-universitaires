@@ -14,6 +14,7 @@ const lister = (filtre, skip, limit) =>
     .populate('categorie', 'nom')
     .populate('auteur', 'nom prenom');
 
+// --- Feed / mes annonces / détail (main) ---
 const compter = (filtre) => Annonce.countDocuments(filtre);
 const listerParAuteur = (auteurId) =>
   Annonce.find({ auteur: auteurId })
@@ -24,4 +25,20 @@ const trouverPublieeParId = (id) =>
     .select('titre description categorie auteur statut medias createdAt')
     .populate('categorie', 'nom')
     .populate('auteur', 'nom prenom');
-module.exports = { creer, trouverParId, sauvegarder, categorieExiste, lister, compter, listerParAuteur, trouverPublieeParId }
+
+// --- Modération US27 ---
+const trouverAnnoncesEnAttente = () =>
+  Annonce.find({ statut: 'EN_ATTENTE' })
+    .populate('auteur', 'nom prenom emailInstitutionnel')
+    .populate('categorie', 'nom')
+    .sort({ createdAt: 1 });
+const trouverAnnoncesEnAttenteParId = (id) =>
+  Annonce.findOne({ _id: id, statut: 'EN_ATTENTE' })
+    .populate('auteur', 'nom prenom emailInstitutionnel')
+    .populate('categorie', 'nom');
+
+module.exports = {
+  creer, trouverParId, sauvegarder, categorieExiste,
+  lister, compter, listerParAuteur, trouverPublieeParId,
+  trouverAnnoncesEnAttente, trouverAnnoncesEnAttenteParId,
+}
