@@ -15,4 +15,7 @@ export class AnnonceService {
   mine() {
   return this.http.get<{ items: Annonce[] }>(`${this.base}/mine`);
   }
+  detail(id: string) {
+  return this.http.get<Annonce>(`${this.base}/${id}`);
+}
 }

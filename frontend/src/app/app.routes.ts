@@ -6,6 +6,7 @@ import { Inscription } from './pages/inscription/inscription';
 import { AnnonceCreer } from './pages/annonce-creer/annonce-creer'
 import { Feed } from './pages/feed/feed';
 import { MesAnnonces } from './pages/mes-annonces/mes-annonces';
+import { AnnonceDetail } from './pages/annonce-detail/annonce-detail';
 export const routes: Routes = [
   { path: 'login', component: Login, canActivate: [guestGuard] },
   { path: 'inscription', component: Inscription },
@@ -13,6 +14,7 @@ export const routes: Routes = [
    { path: 'feed', component: Feed, canActivate: [authGuard] },
   { path: 'annonces/nouvelle', component: AnnonceCreer, canActivate: [authGuard] },
   { path: 'mes-annonces', component: MesAnnonces, canActivate: [authGuard] },
+  { path: 'annonces/:id', component: AnnonceDetail, canActivate: [authGuard] },
   { path: '', pathMatch: 'full', redirectTo: 'espace' },
   { path: '**', redirectTo: 'espace' },
  
