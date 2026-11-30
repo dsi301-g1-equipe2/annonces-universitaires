@@ -13,4 +13,5 @@ router.get('/mine', authApi, c.mine);
 router.get('/:id', authApi, c.detail);
 router.get('/:id/comments', authApi, commentaireController.lister)
 router.post('/:id/comments', authApi, commentaireController.creer)
+router.delete('/:id/comments/:commentId',authApi,commentaireController.supprimer)
 module.exports = router
