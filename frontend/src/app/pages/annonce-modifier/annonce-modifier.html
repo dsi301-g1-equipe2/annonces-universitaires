@@ -1,0 +1,85 @@
+<h1>Modifier mon annonce</h1>
+
+@if (erreur() && !annonce()) {
+  <p class="erreur">{{ erreur() }}</p>
+}
+
+@if (annonce()) {
+  <p class="info">Statut : {{ annonce().statut }}</p>
+
+  <form [formGroup]="form" (ngSubmit)="enregistrer()">
+    <label>Titre
+      <input formControlName="titre" maxlength="100" />
+    </label>
+    @if (form.controls.titre.touched && form.controls.titre.invalid) {
+      <small>Le titre doit faire entre 3 et 100 caractères.</small>
+    }
+
+    <label>Description
+      <textarea formControlName="description" rows="5" maxlength="2000"></textarea>
+    </label>
+    @if (form.controls.description.touched && form.controls.description.invalid) {
+      <small>La description doit faire entre 10 et 2000 caractères.</small>
+    }
+
+    <label>Catégorie
+      <select formControlName="categorie">
+        @for (c of categories(); track c._id ?? c.id) {
+          <option [value]="c._id ?? c.id">{{ c.nom }}</option>
+        }
+      </select>
+    </label>
+
+    <label>Date
+      <input type="date" formControlName="date" />
+    </label>
+    @if (form.controls.date.touched && form.controls.date.invalid) {
+      <small>La date est obligatoire.</small>
+    }
+
+    <button type="submit">Enregistrer les modifications</button>
+  </form>
+
+  @if (message()) {
+    <p class="ok">{{ message() }}</p>
+  }
+  @if (erreur()) {
+    <p class="erreur">{{ erreur() }}</p>
+  }
+
+  @if (publiee()) {
+    <h2>Statut de l'annonce</h2>
+    <p class="info">Votre annonce reste visible, avec ce badge.</p>
+    <label>
+      <select [value]="annonce().statut" (change)="changerStatut($any($event.target).value)">
+        <option value="PUBLIEE">Toujours d'actualité</option>
+        <option value="RETROUVE">Retrouvé</option>
+        <option value="TERMINE">Terminé</option>
+      </select>
+    </label>
+  }
+
+  <h2>Médias</h2>
+  <div class="grille">
+    @for (m of medias(); track m._id) {
+      <div class="media">
+        @if (m.type === 'VIDEO') {
+          <video [src]="api + m.url" controls></video>
+        } @else {
+          <img [src]="api + m.url" alt="média de l'annonce" />
+        }
+        <button class="retirer" (click)="retirer(m._id)">Retirer</button>
+      </div>
+    } @empty {
+      <p class="info">Aucun média.</p>
+    }
+  </div>
+
+  <input type="file" multiple accept="image/jpeg,image/png,video/mp4" (change)="choisirFichiers($event)" />
+  <button (click)="envoyerMedias()">Ajouter les fichiers</button>
+  @if (erreurMedia()) {
+    <p class="erreur">{{ erreurMedia() }}</p>
+  }
+
+  <p><a routerLink="/espace">Retour à mon espace</a></p>
+}

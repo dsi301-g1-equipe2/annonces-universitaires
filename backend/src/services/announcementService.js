@@ -7,7 +7,7 @@ const erreur = require('../util/erreur')
 
 
 const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, '../../uploads/medias')
-
+const ETATS = ['PUBLIEE', 'RETROUVE', 'TERMINE']
 
 function verifierAnnonce(d) {
   const titre = String(d.titre || '').trim()
@@ -38,6 +38,31 @@ async function creer(donnees, auteurId) {
   const propre = verifierAnnonce(donnees)
   await verifierCategorie(propre.categorie)
   return announcementRepository.creer({ ...propre, auteur: auteurId, statut: 'EN_ATTENTE' })
+}
+
+// US20 : modifier mon annonce, elle repasse EN_ATTENTE pour etre re-moderee
+async function modifier(id, donnees, auteurId) {
+  const annonce = await trouverMonAnnonce(id, auteurId)
+  const propre = verifierAnnonce(donnees)
+  await verifierCategorie(propre.categorie)
+
+  annonce.titre = propre.titre
+  annonce.description = propre.description
+  annonce.date = propre.date
+  annonce.categorie = propre.categorie
+  annonce.statut = 'EN_ATTENTE'
+  annonce.motifRefus = undefined
+
+  return announcementRepository.sauvegarder(annonce)
+}
+
+// US21 : l'auteur passe son annonce en Retrouvé ou Terminé, elle reste visible
+async function changerStatut(id, statut, auteurId) {
+  if (!ETATS.includes(statut)) throw erreur('Statut invalide (valeurs possibles : RETROUVE, TERMINE, PUBLIEE)', 400)
+  const annonce = await trouverMonAnnonce(id, auteurId)
+  if (!ETATS.includes(annonce.statut)) throw erreur("L'annonce doit d'abord être publiée par un agent", 400)
+  annonce.statut = statut
+  return announcementRepository.sauvegarder(annonce)
 }
 
 async function ajouterMedias(id, fichiers, auteurId) {
@@ -91,7 +116,7 @@ async function feed(query) {
   const { page, limit, skip } = pagination(query);
   const filtre = { statut: 'PUBLIEE' };
   Object.assign(filtre, filtreRecherche(query.q))
-   if (query.categorie !== undefined && query.categorie !== '') {
+  if (query.categorie !== undefined && query.categorie !== '') {
     if (typeof query.categorie !== 'string' || !mongoose.isValidObjectId(query.categorie)) {
       throw erreur('Catégorie invalide', 400);
     }
@@ -110,6 +135,7 @@ async function detail(id) {
   return annonce;
 }
 const mesAnnonces = async (auteurId) => ({ items: await announcementRepository.listerParAuteur(auteurId) });
+
 // US24 : filtre de recherche a ajouter au filtre du feed
 function filtreRecherche(q) {
   const mot = String(q || '').trim()
@@ -123,4 +149,9 @@ function filtreRecherche(q) {
     ],
   }
 }
-module.exports = { verifierAnnonce, trouverMonAnnonce, creer, ajouterMedias, retirerMedia, feed, mesAnnonces, detail, UPLOAD_DIR,filtreRecherche }
+
+module.exports = {
+  verifierAnnonce, trouverMonAnnonce, creer, modifier, changerStatut,
+  ajouterMedias, retirerMedia, feed, mesAnnonces, detail,
+  filtreRecherche, UPLOAD_DIR, ETATS,
+}
