@@ -97,5 +97,11 @@ async function feed(query) {
   ]);
   return { items, page, totalPages: Math.ceil(total / limit), total };
 }
+async function detail(id) {
+  if (!mongoose.isValidObjectId(id)) throw erreur('Annonce introuvable', 404);
+  const annonce = await announcementRepository.trouverPublieeParId(id);
+  if (!annonce) throw erreur('Annonce introuvable', 404);
+  return annonce;
+}
 const mesAnnonces = async (auteurId) => ({ items: await announcementRepository.listerParAuteur(auteurId) });
-module.exports = { verifierAnnonce, trouverMonAnnonce, creer, ajouterMedias, retirerMedia, feed, mesAnnonces }
+module.exports = { verifierAnnonce, trouverMonAnnonce, creer, ajouterMedias, retirerMedia, feed, mesAnnonces , detail }
