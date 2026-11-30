@@ -4,7 +4,6 @@ const Agent = require('./src/models/Agent');
 const Etudiant = require('./src/models/Etudiant');
 const Categorie = require('./src/models/Categorie');
 const Annonce = require('./src/models/Annonce');
-const Media = require('./src/models/Media');
 const Commentaire = require('./src/models/Commentaire');
 const Signalement = require('./src/models/Signalement');
 const Notification = require('./src/models/Notification');
@@ -16,10 +15,10 @@ const PNG = Buffer.from(
 const carte = { data: PNG, contentType: 'image/png' };
 
 async function seed() {
-  await mongoose.connect(process.env.MONGO_URI);
+  await mongoose.connect(process.env.MONGODB_URI);
 
   await Promise.all([
-    Agent, Etudiant, Categorie, Annonce, Media, Commentaire, Signalement, Notification,
+    Agent, Etudiant, Categorie, Annonce, Commentaire, Signalement, Notification,
   ].map((m) => m.deleteMany({})));
 
   // ---------- Agent ----------
@@ -91,13 +90,14 @@ async function seed() {
     statut: 'TERMINE', datePublication: new Date(), auteur: karim._id, categorie: evenement._id, traitePar: agent._id,
   });
 
-  // ---------- Médias (US19, US23) ----------
-  await Media.create([
-    { annonce: a1._id, type: 'PHOTO', url: 'https://example.com/uploads/robotique1.jpg' },
-    { annonce: a1._id, type: 'PHOTO', url: 'https://example.com/uploads/robotique2.jpg' },
-    { annonce: a3._id, type: 'VIDEO', url: 'https://example.com/uploads/portes-ouvertes.mp4' },
-    { annonce: a2._id, type: 'PHOTO', url: 'https://example.com/uploads/cles.jpg' },
-  ]);
+  // ---------- Médias (US19, US23) : stockés DANS l'annonce (tableau medias) ----------
+  a1.medias.push(
+    { type: 'PHOTO', url: 'https://example.com/uploads/robotique1.jpg' },
+    { type: 'PHOTO', url: 'https://example.com/uploads/robotique2.jpg' },
+  );
+  a2.medias.push({ type: 'PHOTO', url: 'https://example.com/uploads/cles.jpg' });
+  a3.medias.push({ type: 'VIDEO', url: 'https://example.com/uploads/portes-ouvertes.mp4' });
+  await Promise.all([a1.save(), a2.save(), a3.save()]);
 
   // ---------- Commentaires (US30 à US34) ----------
   const c1 = await Commentaire.create({ contenu: 'Comment on peut s inscrire ?', auteur: karim._id, annonce: a1._id });
