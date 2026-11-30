@@ -115,7 +115,8 @@ function pagination(query) {
 async function feed(query) {
   const { page, limit, skip } = pagination(query);
   const filtre = { statut: 'PUBLIEE' };
-   if (query.categorie !== undefined && query.categorie !== '') {
+  Object.assign(filtre, filtreRecherche(query.q))
+  if (query.categorie !== undefined && query.categorie !== '') {
     if (typeof query.categorie !== 'string' || !mongoose.isValidObjectId(query.categorie)) {
       throw erreur('Catégorie invalide', 400);
     }
@@ -135,4 +136,22 @@ async function detail(id) {
 }
 const mesAnnonces = async (auteurId) => ({ items: await announcementRepository.listerParAuteur(auteurId) });
 
-module.exports = { verifierAnnonce, trouverMonAnnonce, creer, ajouterMedias, retirerMedia, feed, mesAnnonces, detail, UPLOAD_DIR,modifier, changerStatut, ETATS }
+// US24 : filtre de recherche a ajouter au filtre du feed
+function filtreRecherche(q) {
+  const mot = String(q || '').trim()
+  if (!mot) return {}
+  // on echappe les caracteres speciaux sinon "c++" ou "(" font planter la recherche
+  const echappe = mot.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return {
+    $or: [
+      { titre: { $regex: echappe, $options: 'i' } },
+      { description: { $regex: echappe, $options: 'i' } },
+    ],
+  }
+}
+
+module.exports = {
+  verifierAnnonce, trouverMonAnnonce, creer, modifier, changerStatut,
+  ajouterMedias, retirerMedia, feed, mesAnnonces, detail,
+  filtreRecherche, UPLOAD_DIR, ETATS,
+}
