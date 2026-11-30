@@ -25,7 +25,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(logger);
 
-
+const { UPLOAD_DIR } = require('./src/services/announcementService')
+app.use('/uploads/medias', express.static(UPLOAD_DIR))
 app.use('/api', require('./src/routes/api'));
 app.use('/', require('./src/routes/web'));
 
