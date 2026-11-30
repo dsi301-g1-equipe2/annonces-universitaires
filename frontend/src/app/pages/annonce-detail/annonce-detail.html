@@ -1,0 +1,61 @@
+<main class="detail">
+  <a routerLink="/feed">← Retour au feed</a>
+
+  @if (annonce(); as a) {
+    <h1>{{ a.titre }}</h1>
+    <p>
+      {{ a.categorie?.nom }} · {{ a.createdAt | date: 'dd/MM/yyyy' }} ·
+      par {{ a.auteur?.prenom }} {{ a.auteur?.nom }} · {{ a.statut === 'PUBLIEE' ? 'Publiée' : a.statut }}
+    </p>
+    <p>{{ a.description }}</p>
+
+    @for (m of a.medias; track m.url) {
+      @if (m.type === 'PHOTO') {
+        <img [src]="m.url" alt="" />
+      } @else {
+        <video [src]="m.url" controls></video>
+      }
+    }
+      <hr>
+  <h2>Commentaires</h2>
+  @for (c of commentaires(); track c._id) {
+    <article>
+      <strong>
+        {{ c.auteur?.prenom }}
+        {{ c.auteur?.nom }}
+      </strong>
+      <p>{{ c.contenu }}</p>
+      <small>
+        {{ c.date | date:'dd/MM/yyyy HH:mm' }}
+      </small>
+    </article>
+    <hr>
+
+  } @empty {
+    <p>Aucun commentaire pour le moment.</p>
+  }
+  <h3>Ajouter un commentaire</h3>
+  <form [formGroup]="form" (ngSubmit)="ajouterCommentaire()">
+    <textarea
+      formControlName="contenu"
+      maxlength="1000"
+      rows="4"
+      placeholder="Écrire un commentaire..."
+    ></textarea>
+    @if (
+      form.controls.contenu.touched &&
+      form.controls.contenu.invalid
+    ) {
+      <p>Le commentaire est obligatoire et limité à 1000 caractères.</p>
+    }
+    <button type="submit" [disabled]="envoi()">
+      {{ envoi() ? 'Publication...' : 'Publier' }}
+    </button>
+  </form>
+
+  } @else if (erreur()) {
+    <p class="erreur" role="alert">{{ erreur() }}</p>
+  } @else {
+    <p>Chargement…</p>
+  }
+</main>
