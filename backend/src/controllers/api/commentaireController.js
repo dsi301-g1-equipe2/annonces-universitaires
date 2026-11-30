@@ -13,6 +13,16 @@ const creer=async(req,res)=>{
     res.status(201).json(commentaire)
 }
 
+const repondre=async(req,res)=>{
+    const reponse=await commentaireService.repondre(
+        req.params.id,
+        req.params.commentId,
+        req.body.contenu,
+        req.user._id
+    )
+    res.status(201).json(reponse)
+}
+
 const supprimer=async(req,res)=>{
     await commentaitreService.supprimer(
         req.params.id,
@@ -27,5 +37,6 @@ const supprimer=async(req,res)=>{
 module.exports={
     lister,
     creer,
-    supprimer
+    supprimer,
+    repondre
 }
