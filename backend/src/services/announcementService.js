@@ -104,4 +104,5 @@ async function detail(id) {
   return annonce;
 }
 const mesAnnonces = async (auteurId) => ({ items: await announcementRepository.listerParAuteur(auteurId) });
+
 module.exports = { verifierAnnonce, trouverMonAnnonce, creer, ajouterMedias, retirerMedia, feed, mesAnnonces, detail, UPLOAD_DIR }
