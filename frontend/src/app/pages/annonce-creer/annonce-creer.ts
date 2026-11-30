@@ -2,10 +2,7 @@ import { Component, inject, signal } from '@angular/core'
 import { HttpClient } from '@angular/common/http'
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms'
 import { RouterLink } from '@angular/router'
-
-const API_URL = location.hostname === 'localhost'
-  ? 'http://localhost:3000'
-  : 'https://grp1-annonces-api-drc9cdemhpftduaw.austriaeast-01.azurewebsites.net'
+import { AuthService } from '../../core/auth.service'
 
 const TYPES = ['image/jpeg', 'image/png', 'video/mp4']
 const TAILLE_MAX_MO = 20
@@ -20,7 +17,8 @@ export class AnnonceCreer {
   private http = inject(HttpClient)
   private fb = inject(FormBuilder)
 
-  api = API_URL
+  api = inject(AuthService).apiUrl
+
 
   form = this.fb.nonNullable.group({
     titre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]],
@@ -41,7 +39,7 @@ export class AnnonceCreer {
 
   constructor() {
     // liste des categories (route d'Arwa)
-    this.http.get<any[]>(`${API_URL}/api/categories`).subscribe({
+    this.http.get<any[]>(`${this.api}/api/categories`).subscribe({
       next: (r) => this.categories.set(r),
       error: () => this.erreur.set('Impossible de charger les catégories'),
     })
@@ -54,7 +52,7 @@ export class AnnonceCreer {
       return
     }
     this.envoi.set(true)
-    this.http.post<any>(`${API_URL}/api/announcements`, this.form.getRawValue()).subscribe({
+    this.http.post<any>(`${this.api}/api/announcements`, this.form.getRawValue()).subscribe({
       next: (a) => {
         this.annonceId.set(a._id ?? a.id)
         this.envoi.set(false)
@@ -101,7 +99,7 @@ export class AnnonceCreer {
     for (const f of this.fichiers) donnees.append('medias', f)
 
     this.envoi.set(true)
-    this.http.post<any[]>(`${API_URL}/api/announcements/${this.annonceId()}/medias`, donnees).subscribe({
+    this.http.post<any[]>(`${this.api}/api/announcements/${this.annonceId()}/medias`, donnees).subscribe({
       next: (m) => {
         this.medias.set(m)
         this.fichiers = []
@@ -116,7 +114,7 @@ export class AnnonceCreer {
   }
 
   retirer(mediaId: string) {
-    this.http.delete<any[]>(`${API_URL}/api/announcements/${this.annonceId()}/medias/${mediaId}`).subscribe({
+    this.http.delete<any[]>(`${this.api}/api/announcements/${this.annonceId()}/medias/${mediaId}`).subscribe({
       next: (m) => this.medias.set(m),
       error: (err) => this.erreurMedia.set(err.error?.erreur ?? 'Suppression impossible'),
     })

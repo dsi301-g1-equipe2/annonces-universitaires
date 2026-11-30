@@ -1,0 +1,8 @@
+.mes-annonces { max-width: 700px; margin: 3rem auto; font-family: sans-serif; }
+article { border-bottom: 1px solid #ddd; padding: 1rem 0; }
+.badge { padding: 0.15rem 0.6rem; border-radius: 1rem; font-size: 0.85rem; background: #eee; }
+.badge.PUBLIEE { background: #d4edda; color: #155724; }
+.badge.REFUSEE { background: #f8d7da; color: #721c24; }
+.badge.EN_ATTENTE { background: #fff3cd; color: #856404; }
+.motif { color: #721c24; }
+.erreur { color: #b00020; }
