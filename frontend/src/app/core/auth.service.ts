@@ -26,7 +26,7 @@ export class AuthService {
 
   login(email: string, motDePasse: string) {
     return this.http
-      .post<{ token: string; etudiant: Etudiant }>(`${this.apiUrl}/auth/login`, { email, motDePasse })
+      .post<{ token: string; etudiant: Etudiant }>(`${this.apiUrl}/api/auth/login`, { email, motDePasse })
       .pipe(
         tap((r) => {
           localStorage.setItem(TOKEN_KEY, r.token);
@@ -37,7 +37,7 @@ export class AuthService {
 
   me() {
     return this.http
-      .get<{ etudiant: Etudiant }>(`${this.apiUrl}/me`)
+      .get<{ etudiant: Etudiant }>(`${this.apiUrl}/api/me`)
       .pipe(tap((r) => this.etudiant.set(r.etudiant)));
   }
 
