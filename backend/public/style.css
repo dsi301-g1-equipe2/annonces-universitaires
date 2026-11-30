@@ -26,3 +26,6 @@ button {
 .erreur {
     color: #b00020;
 }
+main { max-width: 900px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
