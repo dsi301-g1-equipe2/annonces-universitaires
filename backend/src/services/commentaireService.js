@@ -69,7 +69,7 @@ async function supprimer(annonceId, commentaireId, auteurId) {
     if (commentaire.masque) {
         throw erreur('Ce commentaire est déjà supprimé', 404)
     }
-    return commentaireRepository.masquer(commentaire)
+    return commentaireRepository.masquer(commentaire._id)
 }
 
 module.exports = {
