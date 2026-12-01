@@ -39,9 +39,22 @@
         : 'Supprimer'
         }}
       </button>
+
+<button
+    type="button"
+    (click)="ouvrirSignalement('commentaire', c._id)">
+    Signaler ce commentaire
+</button>
+
       }
     </div>
     <p>{{ c.contenu }}</p>
+<button
+    type="button"
+    (click)="ouvrirSignalement('annonce', annonceId)">
+    Signaler cette annonce
+</button>
+
     <small>{{ c.date | date:'dd/MM/yyyy HH:mm' }}</small>
     <button type="button" (click)="ouvrirReponse(c._id)">Répondre</button>
     @if (commentaireReponseId() === c._id) {
@@ -82,4 +95,117 @@
   } @else {
   <p>Chargement…</p>
   }
+
+@if (signalementEnCours(); as cible) {
+    <section class="signalement-form">
+
+        <h3>
+            Signaler
+            {{ cible.type === 'annonce' ? 'cette annonce' : 'ce commentaire' }}
+        </h3>
+
+        <form
+            [formGroup]="formSignalement"
+            (ngSubmit)="envoyerSignalement()">
+
+            <label for="motif">
+                Motif du signalement *
+            </label>
+
+            <textarea
+                id="motif"
+                formControlName="motif"
+                maxlength="500"
+                rows="4"
+                placeholder="Expliquez pourquoi ce contenu est inapproprié">
+            </textarea>
+
+            @if (
+                formSignalement.controls.motif.touched &&
+                formSignalement.controls.motif.invalid
+            ) {
+                <p class="erreur">
+                    Le motif est obligatoire et doit contenir
+                    entre 5 et 500 caractères.
+                </p>
+            }
+
+            <button
+                type="submit"
+                [disabled]="envoiSignalement()">
+                Envoyer
+            </button>
+
+            <button
+                type="button"
+                (click)="annulerSignalement()">
+                Annuler
+            </button>
+
+        </form>
+    </section>
+}
+
+@if (messageSignalement()) {
+    <p role="status">
+        {{ messageSignalement() }}
+    </p>
+}
+
+@if (signalementEnCours(); as cible) {
+    <section class="signalement-form">
+
+        <h3>
+            Signaler
+            {{ cible.type === 'annonce' ? 'cette annonce' : 'ce commentaire' }}
+        </h3>
+
+        <form
+            [formGroup]="formSignalement"
+            (ngSubmit)="envoyerSignalement()">
+
+            <label for="motif">
+                Motif du signalement *
+            </label>
+
+            <textarea
+                id="motif"
+                formControlName="motif"
+                maxlength="500"
+                rows="4"
+                placeholder="Expliquez pourquoi ce contenu est inapproprié">
+            </textarea>
+
+            @if (
+                formSignalement.controls.motif.touched &&
+                formSignalement.controls.motif.invalid
+            ) {
+                <p class="erreur">
+                    Le motif est obligatoire et doit contenir
+                    entre 5 et 500 caractères.
+                </p>
+            }
+
+            <button
+                type="submit"
+                [disabled]="envoiSignalement()">
+                Envoyer
+            </button>
+
+            <button
+                type="button"
+                (click)="annulerSignalement()">
+                Annuler
+            </button>
+
+        </form>
+    </section>
+}
+
+@if (messageSignalement()) {
+    <p role="status">
+        {{ messageSignalement() }}
+    </p>
+}
+
 </main>

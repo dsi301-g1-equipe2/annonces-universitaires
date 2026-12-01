@@ -29,16 +29,20 @@ export class AnnonceDetail implements OnInit {
 
   commentaireReponseId = signal<string | null>(null);
 contenuReponse = signal('');
+signalementEnCours = signal<{type: 'annonce' | 'commentaire';id: string;} | null>(null);
 
+envoiSignalement = signal(false);
+messageSignalement = signal('');
   annonceId = '';
 
   form = this.fb.nonNullable.group({
     contenu: ['', [
       Validators.required,
       Validators.minLength(1),
-      Validators.maxLength(1000),
-    ]],
-  });
+      Validators.maxLength(1000),]]})
+  formSignalement = this.fb.nonNullable.group({
+    motif:['',[Validators.required,Validators.minLength(5),Validators.maxLength(500)]]
+});
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id')!;
@@ -143,5 +147,54 @@ envoyerReponse(commentaireId: string) {
       this.message.set('Erreur lors de l’ajout de la réponse.');
     }
   });
+}
+
+ouvrirSignalement(
+    type: 'annonce' | 'commentaire',
+    id: string
+) {
+    this.signalementEnCours.set({ type, id });
+    this.formSignalement.reset();
+    this.messageSignalement.set('');
+}
+
+annulerSignalement() {
+    this.signalementEnCours.set(null);
+    this.formSignalement.reset();
+}
+
+envoyerSignalement() {
+    const cible = this.signalementEnCours();
+    if (!cible || this.formSignalement.invalid) {
+        this.formSignalement.markAllAsTouched();
+        return;
+    }
+    const motif = this.formSignalement.getRawValue().motif.trim();
+    if (motif.length < 5) {
+        this.formSignalement.controls.motif.setErrors({
+            minlength: true
+        });
+        return;
+    }
+    this.envoiSignalement.set(true);
+    const requete = cible.type === 'annonce'
+        ? this.service.signalerAnnonce(this.annonceId, motif)
+        : this.service.signalerCommentaire(
+            this.annonceId,
+            cible.id,motif
+        );requete.subscribe({
+        next: () => {
+            this.messageSignalement.set('Signalement envoyé.');
+            this.signalementEnCours.set(null);
+            this.formSignalement.reset();
+            this.envoiSignalement.set(false);
+        },
+        error: (err) => {
+            this.messageSignalement.set(
+                err.error?.message || 'Erreur lors du signalement.'
+            );
+            this.envoiSignalement.set(false);
+        }
+    })
 }
 }
