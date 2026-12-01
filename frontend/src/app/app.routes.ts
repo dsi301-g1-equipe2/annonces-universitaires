@@ -10,6 +10,7 @@ import { AnnonceDetail } from './pages/annonce-detail/annonce-detail';
 
 import { Notifications } from './pages/notifications/notifications';
 import { AnnonceModifier } from './pages/annonce-modifier/annonce-modifier'
+import { Profil } from './pages/profil/profil';
 export const routes: Routes = [
   { path: 'login', component: Login, canActivate: [guestGuard] },
   { path: 'inscription', component: Inscription },
@@ -20,6 +21,7 @@ export const routes: Routes = [
   { path: 'annonces/:id', component: AnnonceDetail, canActivate: [authGuard] },
   { path: 'notifications', component: Notifications, canActivate: [authGuard] },
     { path: 'annonces/:id/modifier', component: AnnonceModifier, canActivate: [authGuard] },
+  { path: 'profil', component: Profil, canActivate: [authGuard] },
   { path: '', pathMatch: 'full', redirectTo: 'espace' },
   { path: '**', redirectTo: 'espace' },
  

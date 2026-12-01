@@ -30,7 +30,10 @@ function upload(champ, { types, tailleMaxMo, max = 1 }) {
 // carte etudiante US1
 const uploadCarte = upload('carteEtudiant', { types: ['image/jpeg', 'image/png'], tailleMaxMo: 2 })
 
+// photo de profil US09
+const uploadPhoto = upload('photo', { types: ['image/jpeg', 'image/png'], tailleMaxMo: 2 })
+
 // medias des annonces US19
 const uploadMedias = upload('medias', { types: ['image/jpeg', 'image/png', 'video/mp4'], tailleMaxMo: 20, max: 5 })
 
-module.exports = { upload, uploadCarte, uploadMedias }
+module.exports = { upload, uploadCarte, uploadPhoto, uploadMedias }

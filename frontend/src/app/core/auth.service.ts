@@ -9,7 +9,7 @@ export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
 
-  readonly apiUrl = 'https://grp1-annonces-api-drc9cdemhpftduaw.austriaeast-01.azurewebsites.net';
+  readonly apiUrl = 'https://dsi301-g1-equipe2.github.io/annonces-universitaires';
   readonly etudiant = signal<Etudiant | null>(null);
 
   getToken(): string | null {

@@ -7,6 +7,8 @@ const trouverParId = (id) => Etudiant.findById(id);
 
 const creer = (donnees) => Etudiant.create(donnees);
 
+const sauvegarder = (etudiant) => etudiant.save();
+
 const listerEnAttente = () =>
   Etudiant.find({ statut: 'EN_ATTENTE' }).sort({ dateInscription: 1 });
 
@@ -22,6 +24,6 @@ const enregistrerDecision = (etudiant, statut, motifRefus, agentId) => {
 };
 
 module.exports = {
-  trouverParEmail, trouverParId, creer,
+  trouverParEmail, trouverParId, creer, sauvegarder,
   listerEnAttente, trouverCarte, enregistrerDecision,
 };
