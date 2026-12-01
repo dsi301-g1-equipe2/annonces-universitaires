@@ -4,6 +4,7 @@ const authApi = require('../../middlewares/authApi')
 const { exiger } = require('../../middlewares/validation')
 const { uploadMedias } = require('../../middlewares/upload')
 const commentaireController = require('../../controllers/api/commentaireController')
+const signalementController=require('../../controllers/api/signalementController')
 
 router.post('/', authApi, exiger('titre', 'description', 'categorie', 'date'), c.creer)
 router.post('/:id/medias', authApi, uploadMedias, c.ajouterMedias)
@@ -18,4 +19,6 @@ router.post('/:id/comments/:commentId/replies', authApi, commentaireController.r
 router.get('/:id/modifier', authApi, c.uneDeMesAnnonces)
 router.put('/:id', authApi, exiger('titre', 'description', 'categorie', 'date'), c.modifier)
 router.patch('/:id/statut', authApi, c.changerStatut)
+router.post('/:id/signalements',authApi,signalementController.signalerAnnonce)
+router.post('/:id/comments/:commentId/signalements',authApi,signalementController.signalerCommentaire)
 module.exports = router
