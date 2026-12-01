@@ -15,6 +15,7 @@ const etudiantSchema = new mongoose.Schema(
     },
     statut: { type: String, enum: STATUTS, default: 'EN_ATTENTE' },
     motifRefus: String,
+    photo: String, // URL de la photo de profil (US09)
     traitePar: { type: mongoose.Schema.Types.ObjectId, ref: 'Agent' }, 
     dateDecision: Date,
   },
@@ -41,6 +42,7 @@ etudiantSchema.methods.toPublic = function () {
     emailInstitutionnel: this.emailInstitutionnel,
     statut: this.statut,
     motifRefus: this.motifRefus,
+    photo: this.photo,
     dateInscription: this.dateInscription,
   };
 };

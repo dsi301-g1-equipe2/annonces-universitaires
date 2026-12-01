@@ -5,5 +5,6 @@ export interface Etudiant {
   emailInstitutionnel: string;
   statut: string;
   motifRefus?: string;
+  photo?: string;
   dateInscription?: string;
 }
