@@ -49,9 +49,14 @@ const traiterEnAttente=(id,donnees)=>{
   )
 }
 
+const trouverPourAgent = (id) =>
+  Annonce.findById(id)
+    .populate('auteur', 'nom prenom emailInstitutionnel')
+    .populate('categorie', 'nom')
+
 module.exports = {
   creer, trouverParId, sauvegarder, categorieExiste,
   lister, compter, listerParAuteur, trouverPublieeParId,
   trouverAnnoncesEnAttente, trouverAnnoncesEnAttenteParId,
-  traiterEnAttente
+  traiterEnAttente,trouverPourAgent
 }
