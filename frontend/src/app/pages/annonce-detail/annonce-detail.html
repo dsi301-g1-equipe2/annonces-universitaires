@@ -42,10 +42,27 @@
       }
     </div>
     <p>{{ c.contenu }}</p>
-    <small>
-      {{ c.date | date:'dd/MM/yyyy HH:mm' }}
-    </small>
+    <small>{{ c.date | date:'dd/MM/yyyy HH:mm' }}</small>
+    <button type="button" (click)="ouvrirReponse(c._id)">Répondre</button>
+    @if (commentaireReponseId() === c._id) {
+    <div>
+      <textarea [value]="contenuReponse()" (input)="contenuReponse.set($any($event.target).value)" maxlength="1000"placeholder="Écrire une réponse..."></textarea>
+      <button type="button" (click)="envoyerReponse(c._id)" [disabled]="!contenuReponse().trim()">Envoyer</button>
+      <button type="button" (click)="annulerReponse()">Annuler</button>
+    </div>
+    }
+    @for (r of c.reponses || []; track r._id) {
+    <div class="reponse">
+      <strong>
+        {{ r.auteur?.prenom }}
+        {{ r.auteur?.nom }}
+      </strong>
+      <p>{{ r.contenu }}</p>
+      <small>{{ r.date | date:'dd/MM/yyyy HH:mm' }}</small>
+    </div>
+    }
   </article>
+
   <hr>
   } @empty {
   <p>Aucun commentaire pour le moment.</p>

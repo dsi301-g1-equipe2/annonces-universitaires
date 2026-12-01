@@ -39,4 +39,7 @@ categories() {
   supprimerCommentaire(id:string,commentId:string){
     return this.http.delete(`${this.base}/${id}/comments/${commentId}`)
   }
+  repondreCommentaire(id:string,commentId:string,contenu:string){
+    return this.http.post(`${this.base}/${id}/comments/${commentId}/replies`,{contenu})
+  }
 }

@@ -6,8 +6,7 @@ const creer=(donnees)=>{
 const trouverParAnnonce=(annonceId)=>{
     return commentaire.find({
         annonce:annonceId,
-        masque:false,
-        parent:null
+        masque:false
     })
     .populate('auteur', 'nom prenom')
     .sort({date:1})
@@ -17,9 +16,13 @@ const trouverParId=(id)=>{
     return commentaire.findById(id)
 }
 const masquer=(id)=>{
-    commentaire.masque=true
-    commentaire.contenu='Commentaire supprimé'
-    return commentaire.save()
+    return commentaire.findByIdAndUpdate(
+        id,{
+            masque:true,
+            contenu:'Commentaire supprimé'
+        },
+        {new:true}
+    )
 }
 
 module.exports={
