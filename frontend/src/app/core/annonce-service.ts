@@ -42,4 +42,9 @@ categories() {
   repondreCommentaire(id:string,commentId:string,contenu:string){
     return this.http.post(`${this.base}/${id}/comments/${commentId}/replies`,{contenu})
   }
+signalerAnnonce(id: string, motif: string){
+    return this.http.post(`${this.auth.apiUrl}/api/announcements/${id}/signalements`,{motif})
+}
+signalerCommentaire(annonceId: string,commentaireId: string,motif: string){
+    return this.http.post(`${this.auth.apiUrl}/api/announcements/${annonceId}/comments/${commentaireId}/signalements`,{motif})}
 }

@@ -41,3 +41,29 @@ img, video { max-width: 100%; margin-top: 1rem; }
   border-left: 3px solid #198754;
   background: #f5f8f5;
 }
+.signalement-form {
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+.signalement-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 100px;
+    margin: 10px 0;
+    padding: 10px;
+    resize: vertical;
+}
+.signalement-form button {
+    margin: 8px 8px 0 0;
+    padding: 9px 16px;
+    cursor: pointer;
+}
+.erreur {
+    color: #dc3545;
+}
+.signalement-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
