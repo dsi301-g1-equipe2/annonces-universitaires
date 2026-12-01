@@ -72,9 +72,35 @@ async function supprimer(annonceId, commentaireId, auteurId) {
     return commentaireRepository.masquer(commentaire._id)
 }
 
+// US34 : l'agent supprime n'importe quel commentaire (on garde qui et quand)
+async function supprimerParAgent(commentaireId,agentId){
+    if(!mongoose.isValidObjectId(commentaireId)){
+        throw erreur('Identifiant invalide',400)
+    }
+    const commentaire=await commentaireRepository.trouverParId(commentaireId)
+    if(!commentaire){
+        throw erreur('Commentaire introuvable',404)
+    }
+    if(commentaire.masque){
+        throw erreur('Ce commentaire est déjà supprimé',409)
+    }
+    const resultat=await commentaireRepository.supprimerParAgent(commentaireId,agentId)
+    // si un autre agent l'a supprime entre temps
+    if(!resultat){
+        throw erreur('Ce commentaire est déjà supprimé',409)
+    }
+    return resultat
+}
+
+async function listerPourAgent(annonceId){
+    return commentaireRepository.trouverTousParAnnonce(annonceId)
+}
+
 module.exports = {
     lister,
     creer,
     supprimer,
-    repondre
+    repondre,
+    supprimerParAgent,
+    listerPourAgent
 }
