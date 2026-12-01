@@ -1,13 +1,15 @@
 const mongoose=require('mongoose')
 const commentaireRepository=require('../repositories/commentaireRepository')
 const annonceRepository=require('../repositories/announcementRepository')
+const notificationService = require('./notificationService');
+const etudiantRepository = require('../repositories/etudiantRepository');
 const erreur=require('../util/erreur')
 
 async function lister(annonceId){
     if(!mongoose.isValidObjectId(annonceId)){
         throw erreur('Identifiant invalide',400)
     }
-    const annonce=await annonceRepository.trouverAnnoncePublieeParId(annonceId)
+    const annonce=await annonceRepository.trouverPublieeParId(annonceId)
     if(!annonce){
         throw erreur('Annonce introuvable ou non publiée',404)
     }
@@ -25,16 +27,23 @@ async function creer(annonceId,contenu,auteurId){
     if(texte.length>1000){
         throw erreur('Le commentaire ne doit pas dépasser 1000 caractères',400)
     }
-    const annonce=await annonceRepository.trouverAnnoncePublieeParId(annonceId)
+    const annonce=await annonceRepository.trouverPublieeParId(annonceId)
     if(!annonce){
         throw erreur('Annonce introuvable ou non publiée',404)
     }
-    return commentaireRepository.creer({
-        contenu:texte,
-        auteur:auteurId,
-        annonce:annonceId
-    })
-}
+    const commentaire = await commentaireRepository.creer({
+  contenu: texte,
+  auteur: auteurId,
+  annonce: annonceId,
+});
+
+    const commentateur = await etudiantRepository.trouverParId(auteurId);
+    if (commentateur) {
+      await notificationService.notifierNouveauCommentaire(annonce, commentateur);
+    }
+
+    return commentaire;
+    }
 
 async function supprimer(annonceId,commentaireId,auteurId){
     if(!mongoose.isValidObjectId(annonceId) || !mongoose.isValidObjectId(commentaireId)){
