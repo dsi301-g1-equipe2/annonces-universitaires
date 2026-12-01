@@ -22,9 +22,26 @@ const masquer=(id)=>{
     return commentaire.save()
 }
 
+const trouverTousParAnnonce=(annonceId)=>{
+    return commentaire.find({annonce:annonceId})
+    .populate('auteur', 'nom prenom')
+    .populate('supprimePar', 'nom prenom')
+    .sort({date:1})
+}
+
+const supprimerParAgent=(id,agentId)=>{
+    return commentaire.findOneAndUpdate(
+        {_id:id, masque:false},
+        {$set:{masque:true, supprimePar:agentId, dateSuppression:new Date()}},
+        {new:true}
+    )
+}
+
 module.exports={
     creer,
     trouverParAnnonce,
     trouverParId,
-    masquer
+    masquer,
+    trouverTousParAnnonce,
+    supprimerParAgent
 }

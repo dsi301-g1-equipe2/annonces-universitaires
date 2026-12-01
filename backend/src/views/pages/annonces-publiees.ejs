@@ -1,0 +1,16 @@
+<h1>Annonces publiées</h1>
+<p>Ouvrez une annonce pour voir et modérer ses commentaires.</p>
+<% if (annonces.length === 0) { %>
+  <p>Aucune annonce publiée.</p>
+<% } else { %>
+  <ul>
+    <% annonces.forEach(a => { %>
+      <li>
+        <a href="/agent/annonces/<%= a._id %>"><%= a.titre %></a>
+        – <%= a.categorie ? a.categorie.nom : '' %>
+        – <%= new Date(a.createdAt).toLocaleDateString('fr-FR') %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+<a href="/agent/annonces/en-attente">Annonces en attente</a>

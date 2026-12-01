@@ -64,4 +64,21 @@ async function refuser(id,motif,agentId){
     return resultat
 }
 
-module.exports={listerEnAttente, trouverEnAttente,valider,refuser}
+// US34 : annonces deja publiees 
+async function listerPubliees(){
+    return repository.lister({statut:{$in:['PUBLIEE','RETROUVE','TERMINE']}},0,100)
+}
+
+// US34 : detail d'une annonce quel que soit son statut
+async function trouverPourAgent(id){
+    if(!mongoose.isValidObjectId(id)){
+        throw erreur('Identifiant invalide',400)
+    }
+    const annonce=await repository.trouverPourAgent(id)
+    if(!annonce){
+        throw erreur('Annonce introuvable',404)
+    }
+    return annonce
+}
+
+module.exports={listerEnAttente, trouverEnAttente,valider,refuser,listerPubliees,trouverPourAgent}

@@ -33,4 +33,33 @@
     <button type="submit">Refuser l'annonce</button>
   </form>
 <% } %>
-<a href="/agent/annonces/en-attente">Retour aux annonces</a>
+<h3>Commentaires</h3>
+<% if (commentaires && commentaires.length > 0) { %>
+  <% commentaires.forEach(c => { %>
+    <div class="commentaire">
+      <p>
+        <strong><%= c.auteur ? c.auteur.prenom + ' ' + c.auteur.nom : 'Auteur inconnu' %></strong>
+        le <%= new Date(c.date).toLocaleString('fr-FR') %>
+      </p>
+      <p><%= c.contenu %></p>
+      <% if (c.masque) { %>
+        <% if (c.supprimePar) { %>
+          <p><em>Supprimé par <%= c.supprimePar.prenom %> <%= c.supprimePar.nom %>
+            le <%= new Date(c.dateSuppression).toLocaleString('fr-FR') %></em></p>
+        <% } else { %>
+          <p><em>Supprimé par son auteur</em></p>
+        <% } %>
+      <% } else { %>
+        <form method="POST" action="/agent/commentaires/<%= c._id %>/supprimer"
+          onsubmit="return confirm('Supprimer ce commentaire ?')">
+          <button type="submit">Supprimer</button>
+        </form>
+      <% } %>
+    </div>
+  <% }) %>
+<% } else { %>
+  <p>Aucun commentaire.</p>
+<% } %>
+
+<a href="/agent/annonces/en-attente">Annonces en attente</a> ·
+<a href="/agent/annonces/publiees">Annonces publiées</a>
