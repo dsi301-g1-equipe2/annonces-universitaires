@@ -1,0 +1,24 @@
+<h1>Catégories</h1>
+
+<% if (locals.message) { %><p><%= message %></p><% } %>
+<% if (locals.erreur) { %><p class="erreur"><%= erreur %></p><% } %>
+
+<form method="post" action="/admin/categories">
+  <label for="nom">Nom de la catégorie</label>
+  <input id="nom" type="text" name="nom" required minlength="2" maxlength="50"
+         placeholder="Ex. : Club, Objet perdu, Événement">
+  <button type="submit">Créer</button>
+</form>
+
+<% if (categories.length === 0) { %>
+  <p>Aucune catégorie pour le moment.</p>
+<% } else { %>
+  <div class="table-scroll">
+    <table>
+      <tr><th>Nom</th></tr>
+      <% categories.forEach((c) => { %>
+        <tr><td><%= c.nom %></td></tr>
+      <% }) %>
+    </table>
+  </div>
+<% } %>

@@ -1,9 +1,9 @@
 const router = require('express').Router();
 const authApi = require('../../middlewares/authApi');
-const Category = require('../../models/Categorie');
+const categorieService = require('../../services/categorieService');
 
 router.get('/', authApi, async (req, res) => {
-  res.json({ items: await Category.find().sort({ nom: 1 }).select('nom') });
+  res.json(await categorieService.lister());
 });
 
 module.exports = router;
