@@ -1,24 +1,50 @@
 <h1>Inscriptions en attente</h1>
 
-<% if (locals.message) { %><p><%= message %></p><% } %>
-<% if (locals.erreur) { %><p class="erreur"><%= erreur %></p><% } %>
+<% if (locals.message) { %>
+  <p>
+    <%= message %>
+  </p>
+  <% } %>
+    <% if (locals.erreur) { %>
+      <p class="erreur">
+        <%= erreur %>
+      </p>
+      <% } %>
 
-<% if (inscriptions.length === 0) { %>
-  <p>Aucune inscription en attente.</p>
-<% } else { %>
-  <table>
-    <tr><th>Nom</th><th>Email</th><th>Carte</th><th>Décision</th></tr>
-    <% inscriptions.forEach((e) => { %>
-      <tr>
-        <td><%= e.prenom %> <%= e.nom %></td>
-        <td><%= e.emailInstitutionnel %></td>
-        <td><a href="/admin/inscriptions/<%= e.id %>/carte" target="_blank">Voir la carte</a></td>
-        <td>
-          <form method="post" action="/admin/inscriptions/<%= e.id %>/valider">
-            <button type="submit">Valider</button>
-          </form>
-        </td>
-      </tr>
-    <% }) %>
-  </table>
-<% } %>
+        <% if (inscriptions.length===0) { %>
+          <p>Aucune inscription en attente.</p>
+          <% } else { %>
+            <div class="table-scroll">
+              <table>
+                <tr>
+                  <th>Nom</th>
+                  <th>Email</th>
+                  <th>Carte</th>
+                  <th>Décision</th>
+                </tr>
+                <% inscriptions.forEach((e)=> { %>
+                  <tr>
+                    <td>
+                      <%= e.prenom %>
+                        <%= e.nom %>
+                    </td>
+                    <td>
+                      <%= e.emailInstitutionnel %>
+                    </td>
+                    <td><a href="/admin/inscriptions/<%= e.id %>/carte" target="_blank">Voir la carte</a></td>
+                    <td>
+                      <form method="post" action="/admin/inscriptions/<%= e.id %>/valider">
+                        <button type="submit">Valider</button>
+                      </form>
+                      <form method="post" action="/admin/inscriptions/<%= e.id %>/refuser">
+                        <label for="motif-<%= e.id %>">Motif du refus</label>
+                        <input id="motif-<%= e.id %>" type="text" name="motif" required minlength="5" maxlength="300"
+                          placeholder="Ex. : carte étudiante illisible">
+                        <button type="submit">Refuser</button>
+                      </form>
+                    </td>
+                  </tr>
+                  <% }) %>
+              </table>
+            </div>
+            <% } %>

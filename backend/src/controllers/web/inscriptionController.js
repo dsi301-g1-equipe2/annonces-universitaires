@@ -30,4 +30,15 @@ const valider = async (req, res) => {
   }
 };
 
-module.exports = { lister, carte, valider };
+// Bouton Refuser (avec motif)
+const refuser = async (req, res) => {
+  try {
+    await inscriptionService.refuser(req.params.id, req.body?.motif, req.agent.id);
+    res.redirect('/admin/inscriptions?ok=' + encodeURIComponent('Inscription refusée'));
+  } catch (err) {
+    if (!err.status) throw err;
+    res.redirect('/admin/inscriptions?erreur=' + encodeURIComponent(err.message));
+  }
+};
+
+module.exports = { lister, carte, valider, refuser };
