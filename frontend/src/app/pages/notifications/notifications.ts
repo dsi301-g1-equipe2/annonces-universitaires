@@ -2,6 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { Notif } from '../../models/notification';
 import { NotificationService } from '../../core/notification-service';
 import { DatePipe } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [DatePipe],
@@ -11,7 +12,7 @@ import { DatePipe } from '@angular/common';
 })
 export class Notifications implements OnInit {
   private service = inject(NotificationService);
-
+private router = inject(Router)
   readonly items = signal<Notif[]>([]);
   readonly erreur = signal<string | null>(null);
   readonly nonLues = this.service.nonLues;
@@ -29,4 +30,8 @@ export class Notifications implements OnInit {
       next: () => this.items.update((l) => l.map((x) => (x._id === n._id ? { ...x, lue: true } : x))),
     });
   }
+  ouvrir(n: Notif) {
+  this.marquerLue(n);
+  if (n.annonce) this.router.navigate(['/annonces', n.annonce._id]);
+}
 }

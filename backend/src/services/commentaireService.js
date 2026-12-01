@@ -1,15 +1,21 @@
-const mongoose = require('mongoose')
-const commentaireRepository = require('../repositories/commentaireRepository')
-const annonceRepository = require('../repositories/announcementRepository')
-const erreur = require('../util/erreur')
+
+const mongoose=require('mongoose')
+const commentaireRepository=require('../repositories/commentaireRepository')
+const annonceRepository=require('../repositories/announcementRepository')
+const notificationService = require('./notificationService');
+const etudiantRepository = require('../repositories/etudiantRepository');
+const erreur=require('../util/erreur')
+
 
 async function verifierAnnonce(annonceId) {
     if (!mongoose.isValidObjectId(annonceId)) {
         throw erreur('Identifiant invalide', 400)
     }
-    const annonce = await annonceRepository.trouverPublieeParId(annonceId)
-    if (!annonce) {
-        throw erreur('Annonce introuvable ou non publiée', 404)
+
+    const annonce=await annonceRepository.trouverPublieeParId(annonceId)
+    if(!annonce){
+        throw erreur('Annonce introuvable ou non publiée',404)
+
     }
 }
 async function lister(annonceId) {
@@ -42,17 +48,31 @@ async function creer(annonceId, contenu, auteurId, parentId = null) {
       throw erreur('Commentaire parent introuvable', 404)
     }
   }
-  return commentaireRepository.creer({
+  const commentaire = await commentaireRepository.creer({
     contenu: texte,
     auteur: auteurId,
     annonce: annonceId,
     parent: parentId
   });
+
+  // US32 : notifier l'auteur de l'annonce 
+  const [annonce, commentateur] = await Promise.all([
+    annonceRepository.trouverPublieeParId(annonceId),
+    etudiantRepository.trouverParId(auteurId),
+  ]);
+  if (annonce && commentateur) {
+    await notificationService.notifierNouveauCommentaire(annonce, commentateur);
+  }
+
+  return commentaire;
 }
+
+
 
 async function repondre(annonceId, commentaireId, contenu, auteurId) {
   return creer(annonceId, contenu, auteurId, commentaireId);
 }
+
 
 async function supprimer(annonceId, commentaireId, auteurId) {
     if (!mongoose.isValidObjectId(annonceId) || !mongoose.isValidObjectId(commentaireId)) {

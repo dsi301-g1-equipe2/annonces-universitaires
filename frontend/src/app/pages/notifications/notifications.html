@@ -7,7 +7,11 @@
 
   @for (n of items(); track n._id) {
     <article [class.non-lue]="!n.lue">
-      <p>{{ n.message }}</p>
+      @if (n.annonce) {
+  <p><a href="#" (click)="$event.preventDefault(); ouvrir(n)">{{ n.message }}</a></p>
+} @else {
+  <p>{{ n.message }}</p>
+}
       <small>{{ n.dateEnvoi | date: 'dd/MM/yyyy HH:mm' }}</small>
       @if (!n.lue) {
         <button type="button" (click)="marquerLue(n)">Marquer comme lue</button>
