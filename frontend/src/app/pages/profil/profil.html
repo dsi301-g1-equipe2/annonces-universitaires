@@ -1,0 +1,109 @@
+<h1>Mon profil</h1>
+
+@if (auth.etudiant(); as e) {
+  <div class="entete">
+    @if (apercu() || photoUrl()) {
+      <img class="avatar" [src]="apercu() || photoUrl()" alt="Photo de profil" />
+    } @else {
+      <div class="avatar initiales" aria-hidden="true">{{ initiales() }}</div>
+    }
+    <div>
+      <strong>{{ e.prenom }} {{ e.nom }}</strong>
+      <p class="info">{{ e.emailInstitutionnel }}</p>
+      <p class="info">
+        <span class="badge" [class]="e.statut">{{ libelleStatut(e.statut) }}</span>
+        @if (e.dateInscription) { · Inscrit le {{ e.dateInscription | date: 'dd/MM/yyyy' }} }
+      </p>
+    </div>
+  </div>
+
+  <h2>Informations personnelles</h2>
+  <form [formGroup]="form" (ngSubmit)="enregistrer()">
+    <label>Nom
+      <input formControlName="nom" maxlength="50" autocomplete="family-name" />
+    </label>
+    @if (form.controls.nom.touched && form.controls.nom.invalid) {
+      <small>Le nom doit faire entre 2 et 50 caractères (lettres uniquement).</small>
+    }
+
+    <label>Prénom
+      <input formControlName="prenom" maxlength="50" autocomplete="given-name" />
+    </label>
+    @if (form.controls.prenom.touched && form.controls.prenom.invalid) {
+      <small>Le prénom doit faire entre 2 et 50 caractères (lettres uniquement).</small>
+    }
+
+    <label>E-mail institutionnel
+      <input [value]="e.emailInstitutionnel" disabled />
+    </label>
+    <span class="info">L'e-mail institutionnel ne peut pas être modifié.</span>
+
+    @if (message()) {
+      <p class="ok">{{ message() }}</p>
+    }
+    @if (erreur()) {
+      <p class="erreur" role="alert">{{ erreur() }}</p>
+    }
+
+    <button type="submit" [disabled]="envoi()">{{ envoi() ? 'Envoi...' : 'Enregistrer' }}</button>
+  </form>
+
+  <h2>Photo de profil</h2>
+  <p class="info">JPG ou PNG, 2 Mo maximum.</p>
+  <input type="file" accept="image/jpeg,image/png" (change)="choisirPhoto($event)" />
+  @if (erreurPhoto()) {
+    <p class="erreur" role="alert">{{ erreurPhoto() }}</p>
+  }
+  @if (messagePhoto()) {
+    <p class="ok">{{ messagePhoto() }}</p>
+  }
+  <div class="actions">
+    @if (apercu()) {
+      <button type="button" (click)="envoyerPhoto()" [disabled]="envoiPhoto()">
+        {{ envoiPhoto() ? 'Envoi...' : 'Enregistrer la photo' }}
+      </button>
+    }
+    @if (e.photo && !apercu()) {
+      <button type="button" class="retirer" (click)="retirerPhoto()">Supprimer la photo</button>
+    }
+  </div>
+
+  <h2>Changer le mot de passe</h2>
+  <form [formGroup]="formMdp" (ngSubmit)="changerMotDePasse()">
+    <label>Mot de passe actuel
+      <input type="password" formControlName="ancien" autocomplete="current-password" />
+    </label>
+    @if (formMdp.controls.ancien.touched && formMdp.controls.ancien.invalid) {
+      <small>Le mot de passe actuel est obligatoire.</small>
+    }
+
+    <label>Nouveau mot de passe
+      <input type="password" formControlName="nouveau" autocomplete="new-password" />
+    </label>
+    @if (formMdp.controls.nouveau.touched && formMdp.controls.nouveau.invalid) {
+      <small>Au moins 8 caractères.</small>
+    }
+
+    <label>Confirmer le nouveau mot de passe
+      <input type="password" formControlName="confirmation" autocomplete="new-password" />
+    </label>
+    @if (formMdp.controls.confirmation.touched && formMdp.hasError('different')) {
+      <small>Les deux mots de passe ne correspondent pas.</small>
+    }
+
+    @if (messageMdp()) {
+      <p class="ok">{{ messageMdp() }}</p>
+    }
+    @if (erreurMdp()) {
+      <p class="erreur" role="alert">{{ erreurMdp() }}</p>
+    }
+
+    <button type="submit" [disabled]="envoiMdp()">{{ envoiMdp() ? 'Envoi...' : 'Changer le mot de passe' }}</button>
+  </form>
+} @else if (erreurChargement()) {
+  <p class="erreur" role="alert">{{ erreurChargement() }}</p>
+} @else {
+  <p class="info">Chargement…</p>
+}
+
+<p><a routerLink="/espace">Retour à mon espace</a></p>

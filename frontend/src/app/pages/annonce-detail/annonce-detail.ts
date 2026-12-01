@@ -27,6 +27,9 @@ export class AnnonceDetail implements OnInit {
 
   suppressionEnCours=signal<string | null>(null)
 
+  commentaireReponseId = signal<string | null>(null);
+contenuReponse = signal('');
+
   annonceId = '';
 
   form = this.fb.nonNullable.group({
@@ -115,4 +118,30 @@ export class AnnonceDetail implements OnInit {
       },
     });
   }
+
+  ouvrirReponse(commentaireId: string) {
+  this.commentaireReponseId.set(commentaireId);
+  this.contenuReponse.set('');
+}
+
+annulerReponse(){
+  this.commentaireReponseId.set(null);
+  this.contenuReponse.set('');
+}
+
+envoyerReponse(commentaireId: string) {
+  const contenu = this.contenuReponse().trim();
+  if (!contenu) {return;}
+
+  this.service.repondreCommentaire(this.annonceId,commentaireId,contenu).subscribe({
+    next: () => {
+      this.annulerReponse();
+      this.chargerCommentaire();
+      this.message.set('Réponse ajoutée avec succès.');
+    },
+    error: () => {
+      this.message.set('Erreur lors de l’ajout de la réponse.');
+    }
+  });
+}
 }

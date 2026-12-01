@@ -1,11 +1,11 @@
-const commentaitreService=require('../../services/commentaireService')
+const commentaireService=require('../../services/commentaireService')
 const lister =async(req,res)=>{
-    const commentaires=await commentaitreService.lister(req.params.id)
+    const commentaires=await commentaireService.lister(req.params.id)
     res.json(commentaires)
 }
 
 const creer=async(req,res)=>{
-    const commentaire=await commentaitreService.creer(
+    const commentaire=await commentaireService.creer(
         req.params.id,
         req.body.contenu,
         req.user._id
@@ -13,8 +13,18 @@ const creer=async(req,res)=>{
     res.status(201).json(commentaire)
 }
 
+const repondre=async(req,res)=>{
+    const reponse=await commentaireService.repondre(
+        req.params.id,
+        req.params.commentId,
+        req.body.contenu,
+        req.user._id
+    )
+    res.status(201).json(reponse)
+}
+
 const supprimer=async(req,res)=>{
-    await commentaitreService.supprimer(
+    await commentaireService.supprimer(
         req.params.id,
         req.params.commentId,
         req.user._id
@@ -27,5 +37,6 @@ const supprimer=async(req,res)=>{
 module.exports={
     lister,
     creer,
-    supprimer
+    supprimer,
+    repondre
 }

@@ -14,6 +14,7 @@ router.get('/:id', authApi, c.detail);
 router.get('/:id/comments', authApi, commentaireController.lister)
 router.post('/:id/comments', authApi, commentaireController.creer)
 router.delete('/:id/comments/:commentId', authApi, commentaireController.supprimer)
+router.post('/:id/comments/:commentId/replies', authApi, commentaireController.repondre)
 router.get('/:id/modifier', authApi, c.uneDeMesAnnonces)
 router.put('/:id', authApi, exiger('titre', 'description', 'categorie', 'date'), c.modifier)
 router.patch('/:id/statut', authApi, c.changerStatut)
